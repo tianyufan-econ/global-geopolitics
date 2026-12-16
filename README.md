@@ -1,20 +1,29 @@
 # Global Geopolitical Events Database
 
-**Version 1.0 · June 2026**
+**Version 1.1 · December 2026**
 
-The Global Geopolitical Events (GGE) Database compiles 833,485 major bilateral political events between all 193 UN member states from 1950 to 2024. Using large language models to systematically identify, classify, and score events, we construct dynamic measures of bilateral geopolitical alignment that capture the timing and intensity of international relationships.
+The Global Geopolitical Events (GGE) Database compiles 833,480 major bilateral political events between all 193 UN member states from 1950 to 2024. Using large language models to systematically identify, classify, and score events, we construct dynamic measures of bilateral geopolitical alignment that capture the timing and intensity of international relationships.
 
 ---
 
 ## This Release
 
-Bilateral geopolitical alignment scores for **all 18,528 UN-member dyads** -- every pair among the 193 UN member states -- covering **1950--2024** (1,389,600 dyad-year observations).
+Both downloads cover **18,528 country pairs from 1950 to 2024**. Each ZIP contains one UTF-8 CSV with 1,389,600 rows, one per unordered country pair and year. Use R, Python, or Stata to read the full panel, which exceeds Excel's row limit.
 
-The empirical samples of Fan (2025), *Measuring Geopolitical Alignment and Economic Growth* (24 major economies), and Fan, Wo, and Xiang (2025), *Geopolitical Barriers to Globalization*, are subsets of this full panel.
+- **[Alignment by event type and overall (December 2026, 39 MB)](./Geopolitical_Scores/dyad_geopolitical_scores_by_type.zip)** includes dynamic scores and annual counts for the four groups in *Geopolitical Barriers to Globalization* and for all events combined.
+- **[Aggregate panel (December 2026, 28 MB)](./Geopolitical_Scores/dyad_geopolitical_scores.zip)** includes static, dynamic, and moving-average scores and auxiliary variables.
+- **Codebook** · [PDF](./Geopolitical_Scores/codebook.pdf) · [Markdown](./Geopolitical_Scores/codebook.md)
 
-- **Data:** [`Geopolitical_Scores/dyad_geopolitical_scores.zip`](./Geopolitical_Scores/dyad_geopolitical_scores.zip) -- compressed CSV (~28 MB; unzips to a single ~93 MB file)
-- **Codebook:** [PDF](./Geopolitical_Scores/codebook.pdf) · [Markdown](./Geopolitical_Scores/codebook.md)
-- **Format:** UTF-8 CSV with comma delimiters, readable in R, Python, and Stata. The full panel has 1,389,600 rows, which exceeds Excel's row limit -- use R, Python, or Stata for the complete file.
+| Type | Event coverage | Events |
+|:---|:---|---:|
+| A | Economic relations | 183,832 |
+| B | Diplomatic and political relations | 324,513 |
+| CD | Security and defense, legal and territorial issues, and movement across borders | 118,262 |
+| EF | Multilateral governance and other significant events | 206,873 |
+
+Each type has its own event history and updating weights. For example, `geo_score_dyn_catA` measures economic alignment and `number_of_events_catA` counts economic events that year. The four counts sum to `number_of_events`. The four scores do not generally sum to `geo_score_dyn`.
+
+**Version note.** Both files use the same 833,480 events as the trade paper. The updated aggregate file replaces the June 2026 download under the same filename and keeps all ten columns. It corrects five placeholder records and excludes 43 records with incomplete CAMEO coding. Overall dynamic scores and annual counts are identical across both downloads.
 
 ---
 

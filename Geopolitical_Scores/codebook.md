@@ -6,7 +6,11 @@ date: ""
 
 # Dataset Overview
 
-**File:** `dyad_geopolitical_scores.zip` -- a compressed archive (~28 MB) containing a single CSV, `dyad_geopolitical_scores.csv` (~93 MB uncompressed). Unzip before loading.
+**Version 1.1 (December 2026).** Both files use the same 833,480 events as *Geopolitical Barriers to Globalization*.
+
+**Alignment by event type.** `dyad_geopolitical_scores_by_type.zip` contains dynamic alignment scores and annual event counts, overall and by event type.
+
+**Aggregate alignment.** `dyad_geopolitical_scores.zip` contains the updated aggregate measures, including static scores and moving averages. Each archive contains one CSV with the same base name.
 
 **Unit of observation:** Dyad-year (undirected, alphabetically ordered by ISO 3166-1 alpha-3 code)
 
@@ -16,17 +20,9 @@ date: ""
 
 **Total observations:** 1,389,600 (18,528 dyads $\times$ 75 years)
 
-**Panel type:** Balanced (all dyad-year cells present; zero-event cells recorded as 0)
+**Coverage.** Both files include every dyad-year, including years without events. Each has 417,863 dyad-years with at least one scored event.
 
-**Source data:** Global Geopolitical Events (GGE) Database, v1
-
-**Total events:** 833,485 bilateral political events[^events]
-
-[^events]: The `number_of_events` column counts events with a valid Goldstein score and sums to 833,528 across the panel; the 833,485 headline additionally requires a CAMEO root code.
-
-**Dyad-years with at least one event:** 417,863 (30.1%)
-
-**Scope note:** This release provides full-coverage **aggregate** alignment scores for all 18,528 UN-member dyads. The empirical samples of *Fan (2025), "Measuring Geopolitical Alignment and Economic Growth"* (24 major economies) and *Fan, Wo, and Xiang (2025), "Geopolitical Barriers to Globalization"* (32 major economies) are subsets of this panel. The domain decomposition and structural analysis remain forthcoming with the companion measurement paper, *Fan, Liu, and Xiang (2026), "The Structure of International Order, 1950--2024";* the aggregate panel here does not depend on that paper's release.
+**Version history.** The aggregate file replaces the June 2026 release without changing its filename or columns. We corrected five placeholder records and excluded 43 records with incomplete CAMEO coding. This changes annual counts in 48 dyad-years and can affect scores in later years. Both current downloads report identical overall dynamic scores and annual counts.
 
 ---
 
@@ -41,7 +37,22 @@ date: ""
 | `country2_code` | String | ISO3 code of the second country |
 | `year` | Integer | Calendar year (1950--2024) |
 
-## Primary Geopolitical Measures
+## Alignment by event type
+
+`geo_score_dyn` and `number_of_events` give overall dynamic alignment and the annual event count. Append the suffix in the table to either name for the corresponding type. For example, `geo_score_dyn_catCD` and `number_of_events_catCD` refer to events in categories C and D combined.
+
+| Suffix | Event coverage | Events |
+|:---|:---|---:|
+| `_catA` | Economic relations | 183,832 |
+| `_catB` | Diplomatic and political relations | 324,513 |
+| `_catCD` | Security and defense, legal and territorial issues, and movement across borders | 118,262 |
+| `_catEF` | Multilateral governance and other significant events | 206,873 |
+
+We apply the dynamic formula below independently to each group, pooling events within CD and within EF before computing the annual mean. Scores range from -1 to 1. Before the first event of a given type, its score is zero. In subsequent years without events of that type, its score retains 70% of its previous value, even if other types have events.
+
+Counts sum to the overall count in every dyad-year. Scores use group-specific updating weights and generally do not sum to overall alignment.
+
+## Aggregate alignment variables
 
 | Variable | Type | Range | Description |
 |----------|------|-------|-------------|
@@ -207,13 +218,13 @@ Scores are calibrated against CAMEO root codes and adjusted for bilateral contex
 
 # Usage Notes
 
-1. **Balanced panel.** The dataset includes all 18,528 dyad-year combinations within the time range, including years with no events (`number_of_events = 0`). Approximately 70% of dyad-years have zero events, reflecting the sparsity of bilateral interactions among distant or small-state pairs.
+1. **Balanced panel.** The dataset includes all 18,528 dyads in each year, including years with no events (`number_of_events = 0`). Approximately 70% of dyad-years have zero events, reflecting the sparsity of bilateral interactions among distant or small-state pairs.
 
 2. **Dyad ordering.** Dyads are undirected. The two ISO3 codes are always arranged alphabetically (e.g., `CHN-USA`, never `USA-CHN`).
 
 3. **Historical entities.** Country codes reflect present-day ISO3 assignments. Events involving predecessor states (e.g., the Soviet Union before 1991) are coded under the successor state's code (e.g., `RUS`).
 
-4. **Recommended usage:**
+4. **Recommended usage for the aggregate file**
    - Use `geo_score_dyn` for cross-sectional analysis, as it reflects the cumulative geopolitical alignment status of each dyad at a given point in time.
    - Use `geo_score_dyn` for time-series analysis, with `geo_score` as a robustness check to verify that results are not driven by the smoothing procedure.
    - Use `geo_score_ma` as an additional robustness check or to reduce measurement error from year-to-year volatility.
